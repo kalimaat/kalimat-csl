@@ -16,8 +16,8 @@
     </author>
     <category citation-format="note"/>
     <category field="literature"/>
-    <summary>KALiMaT short notes and bibliography for mixed Arabic- and Latin-script sources. Version 1.2.0.</summary>
-    <updated>2026-11-12T00:00:00+00:00</updated>
+    <summary>KALiMaT short notes and bibliography for mixed Arabic- and Latin-script sources. Version 1.2.1.</summary>
+    <updated>2026-12-18T00:00:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/4.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License.</rights>
   </info>
 
@@ -870,23 +870,38 @@
     </choose>
   </macro>
 
+  <!-- The city of a library: Extra "archive-place:", else Zotero's Place field (publisher-place). -->
+  <macro name="archive-place">
+    <choose>
+      <if variable="archive-place">
+        <text variable="archive-place"/>
+      </if>
+      <else>
+        <text variable="publisher-place"/>
+      </else>
+    </choose>
+  </macro>
+
   <!-- Arabic bibliography source types -->
   <macro name="bib-manuscript-ar">
-    <group delimiter="، ">
-      <text variable="archive-place"/>
-      <text variable="archive"/>
-      <text variable="collection-title"/>
-      <group delimiter=" ">
-        <text value="رقم الحفظ"/>
-        <text variable="archive_location" prefix="&#x200F;&#x200E;" suffix="&#x200E;"/>
+    <group delimiter=". ">
+      <group delimiter="، ">
+        <text macro="archive-place"/>
+        <text variable="archive"/>
+        <text variable="collection-title"/>
+        <group delimiter=" ">
+          <text value="رقم الحفظ"/>
+          <text variable="archive_location" prefix="&#x200F;&#x200E;" suffix="&#x200E;"/>
+        </group>
+        <!-- The author, when known, leads the parenthesis in natural order: (ابن ظفر الصقلي، سلوان المطاع). -->
+        <group prefix="(" suffix=")" delimiter="، ">
+          <names variable="author">
+            <name delimiter="، و" initialize="false"/>
+          </names>
+          <text variable="title" font-weight="bold"/>
+        </group>
       </group>
-      <!-- The author, when known, leads the parenthesis in natural order: (ابن ظفر الصقلي، سلوان المطاع). -->
-      <group prefix="(" suffix=")" delimiter="، ">
-        <names variable="author">
-          <name delimiter="، و" initialize="false"/>
-        </names>
-        <text variable="title" font-weight="bold"/>
-      </group>
+      <text macro="doi-url-ar"/>
     </group>
   </macro>
 
@@ -1069,20 +1084,23 @@
 
   <!-- Latin bibliography source types -->
   <macro name="bib-manuscript-en">
-    <group delimiter=", ">
-      <text variable="archive-place"/>
-      <text variable="archive" font-style="italic"/>
-      <group delimiter=" ">
-        <text value="MS"/>
-        <text variable="archive_location"/>
-        <!-- The author, when known, leads the parenthesis in natural order: (Ibrāhīm al-Ḥakīm, Riḥla…). -->
-        <group prefix="(" suffix=")" delimiter=", ">
-          <names variable="author">
-            <name and="text" delimiter=", " delimiter-precedes-last="contextual" initialize="false"/>
-          </names>
-          <text variable="title" font-style="italic"/>
+    <group delimiter=". ">
+      <group delimiter=", ">
+        <text macro="archive-place"/>
+        <text variable="archive" font-style="italic"/>
+        <group delimiter=" ">
+          <text value="MS"/>
+          <text variable="archive_location"/>
+          <!-- The author, when known, leads the parenthesis in natural order: (Ibrāhīm al-Ḥakīm, Riḥla…). -->
+          <group prefix="(" suffix=")" delimiter=", ">
+            <names variable="author">
+              <name and="text" delimiter=", " delimiter-precedes-last="contextual" initialize="false"/>
+            </names>
+            <text variable="title" font-style="italic"/>
+          </group>
         </group>
       </group>
+      <text macro="doi-url-en"/>
     </group>
   </macro>
 
@@ -1320,12 +1338,9 @@
     <!-- Locale-specific layouts are a Zotero/citeproc-js extension. -->
     <layout locale="ar-Arab">
       <choose>
-        <if type="manuscript">
-          <text macro="bibliography-ar" suffix="."/>
-        </if>
-        <else-if variable="DOI URL" match="any">
+        <if variable="DOI URL" match="any">
           <text macro="bibliography-ar"/>
-        </else-if>
+        </if>
         <else>
           <text macro="bibliography-ar" suffix="."/>
         </else>
@@ -1333,12 +1348,9 @@
     </layout>
     <layout>
       <choose>
-        <if type="manuscript">
-          <text macro="bibliography-en" suffix="."/>
-        </if>
-        <else-if variable="DOI URL" match="any">
+        <if variable="DOI URL" match="any">
           <text macro="bibliography-en"/>
-        </else-if>
+        </if>
         <else>
           <text macro="bibliography-en" suffix="."/>
         </else>

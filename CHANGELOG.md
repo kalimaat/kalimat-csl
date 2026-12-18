@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 (2026-12-18)
+
+- **Manuscript links.** A manuscript's URL now ends its bibliography entry, after a full stop and with none after it, as for books: `Leipzig, *Universitätsbibliothek*, MS Vollers 505 (*Majmūʿa*). https://www.qalamos.net/…`. Notes are unchanged.
+- **Library city from Zotero's Place field.** Manuscript entries take the city from Extra `archive-place:` or, if there is none, from **Place**. Records that kept the city only in Place lost it before (`Universitätsbibliothek, MS Vollers 505`).
+
 ## 1.2.0 (2026-11-12)
 
 - **Manuscript authors.** A manuscript with an Author names them in the bibliography before the title, inside the parenthesis: `(ابن ظفر الصقلي، **سلوان المطاع**)`; `(Ibrāhīm al-Ḥakīm, *Riḥlat…*)`. Entries without an author and all manuscript notes are unchanged.
